@@ -144,7 +144,7 @@ class PubMedClient:
             )
             response.raise_for_status()
             data = response.json()
-            id_list = data.get("esearchresult, {}").get("idlist",[])
+            id_list = data.get("esearchresult", {}).get("idlist",[])
             await asyncio.sleep(RATE_LIMIT_SLEEP)
             return id_list
         except httpx.TimeoutException:
@@ -213,7 +213,7 @@ class PubMedClient:
         """
         try:
             response = await self._client.get(
-                f"{BASE_URL}/efetch.efcgi",
+                f"{BASE_URL}/efetch.fcgi",
                 params = {
                     "db":"pubmed",
                     "id":",".join(paper_ids),
