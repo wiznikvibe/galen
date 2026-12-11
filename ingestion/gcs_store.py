@@ -74,7 +74,7 @@ class GCSStore:
     async def load_parsed_study(self, nct_id: str) -> ParsedStudy | None:
         """Loads previously saved, cleaned study back from GCS"""
         gcs_path = f"{PREFIX_PROCESSED_STUDIES}/{nct_id}.json"
-        data = await self._download_json(gcs_path=gcs_path)
+        data = await self._download_json(path=gcs_path)
 
         if not data:
             return None
